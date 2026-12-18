@@ -1,0 +1,21 @@
+[project]
+name = "wa-export"
+version = "0.1.0"
+description = "Export your own WhatsApp history by linking as a companion device"
+requires-python = ">=3.11"
+dependencies = [
+    # Pinned: we rely on its protobuf layout and on one private callback (see session.py).
+    "neonize==0.12.4",
+    "segno>=1.6.1",
+    "cryptography>=44",
+]
+
+[project.scripts]
+wa-export = "wa_export.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
